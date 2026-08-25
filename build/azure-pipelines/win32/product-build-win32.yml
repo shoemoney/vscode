@@ -92,6 +92,9 @@ jobs:
         suppression:
           suppressionFile: $(Build.SourcesDirectory)\.config\guardian\.gdnsuppress
     steps:
+      - ${{ if eq(parameters.VSCODE_RUN_ELECTRON_TESTS, true) }}:
+        - template: ../copilot/pull-test-cache.yml@self
+
       - template: ./steps/product-build-win32-compile.yml@self
         parameters:
           VSCODE_ARCH: ${{ parameters.VSCODE_ARCH }}

@@ -83,6 +83,9 @@ jobs:
           sbomEnabled: false
           condition: and(succeededOrFailed(), eq(variables['AGENT_SDK_TARBALLS_PRODUCED'], 'true'))
     steps:
+      - ${{ if eq(parameters.VSCODE_RUN_ELECTRON_TESTS, true) }}:
+        - template: ../copilot/pull-test-cache.yml@self
+
       - template: ./steps/product-build-darwin-compile.yml@self
         parameters:
           VSCODE_ARCH: ${{ parameters.VSCODE_ARCH }}
